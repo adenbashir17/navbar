@@ -1,0 +1,96 @@
+@use "./variables" as var;
+
+.navbar {
+  width: 100%;
+  background-color: var.$color-bg;
+  box-shadow: 0 2px 10px var.$color-shadow;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var.$padding-container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: var.$gap-brand;
+
+    .navbar__logo {
+      height: 40px;
+    }
+
+    .navbar__name {
+      font-weight: 700;
+      font-size: var.$font-size-logo;
+      color: var.$color-text;
+      white-space: nowrap;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    gap: var.$gap-menu;
+
+    @media (max-width: 768px) {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      background: var.$color-bg;
+      padding: 1rem 0;
+      text-align: center;
+      display: none;
+
+      &.is-active {
+        display: flex;
+      }
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: var.$color-text;
+    font-weight: 500;
+    transition: color 0.3s;
+
+    &:hover {
+      color: var.$color-primary;
+    }
+  }
+
+  &__cta .call-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var.$color-primary;
+    color: white;
+    padding: var.$padding-cta;
+    border-radius: var.$border-radius-cta;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: var.$color-primary-hover;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    @media (max-width: 768px) {
+      display: block;
+    }
+  }
+}
